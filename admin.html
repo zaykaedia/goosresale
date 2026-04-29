@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOSRESALE Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>.admin-layout{padding:40px 6vw;display:grid;gap:22px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.admin-card{padding:24px}.table{display:grid;gap:10px}.row{padding:14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06)}.row b{color:var(--green)}@media(max-width:900px){.admin-grid{grid-template-columns:1fr}}</style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="header">
+    <a href="index.html" class="brand"><span class="brand-mark">G</span><span>GOSRESALE<span class="accent">.ADMIN</span></span></a>
+    <div class="header-actions"><button class="btn ghost" id="logoutBtn">Выйти</button><a class="btn primary" href="index.html">На сайт</a></div>
+  </header>
+
+  <main class="admin-layout">
+    <section class="admin-card">
+      <span class="eyebrow">Admin panel</span>
+      <h1 style="font-size:52px">Панель управления</h1>
+      <p class="muted" id="adminStatus">Проверяю доступ...</p>
+    </section>
+
+    <section class="admin-grid" id="adminContent" style="display:none">
+      <div class="admin-card">
+        <h2>Добавить товар</h2>
+        <form id="productForm" class="auth-form">
+          <input id="pTitle" placeholder="Название товара" required>
+          <input id="pPrice" placeholder="Цена, например 39 USDT" required>
+          <select id="pCategory">
+            <option value="prompts">Промты</option>
+            <option value="tiktok">TikTok</option>
+            <option value="business">Бизнес</option>
+          </select>
+          <input id="pEmoji" placeholder="Emoji, например 🧠">
+          <textarea id="pDescription" placeholder="Описание" required></textarea>
+          <button class="btn primary" type="submit">Добавить</button>
+        </form>
+      </div>
+
+      <div class="admin-card">
+        <h2>Товары</h2>
+        <div class="table" id="productsList"></div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Заказы</h2>
+        <div class="table" id="ordersList"></div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Техподдержка</h2>
+        <div class="table" id="supportList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GOSRESALE AI — мини продукт</title>
+  <meta name="description" content="GOSRESALE AI — мини продукт по ИИ, TikTok и цифровым инструментам." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="cursor-glow"></div>
+
+  <header class="header">
+    <a href="#home" class="brand">
+      <span class="brand-mark">G</span>
+      <span>GOSRESALE<span class="accent">.AI</span></span>
+    </a>
+    <nav class="nav" id="nav">
+      <a href="#products">Товары</a>
+      <a href="#roadmap">План</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#support">Поддержка</a>
+      <a href="admin.html" id="adminLink" class="admin-link hidden">Admin</a>
+    </nav>
+    <div class="header-actions">
+      <button class="btn ghost" id="openAuth">Войти</button>
+      <button class="btn primary" id="openConsult">Консультация</button>
+      <button class="burger" id="burger">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <div class="badge">AI mini product · GOSRESALE ecosystem</div>
+          <h1>Мини-продукт по ИИ, который выглядит как настоящий SaaS.</h1>
+          <p class="lead">Готовая витрина с регистрацией, товарами, отзывами, заявками, админкой и бесплатной базой Firebase.</p>
+          <div class="hero-actions">
+            <a href="#products" class="btn primary large">Выбрать продукт</a>
+            <button class="btn glass large" id="openAuth2">Создать аккаунт</button>
+          </div>
+          <div class="stats">
+            <div><b id="statUsers">0</b><span>пользователей</span></div>
+            <div><b id="statProducts">0</b><span>продуктов</span></div>
+            <div><b id="statReviews">0</b><span>отзывов</span></div>
+          </div>
+        </div>
+        <div class="hero-card reveal delay-1">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="dashboard-card">
+            <div class="dash-top"><span></span><span></span><span></span></div>
+            <h3>AI Growth Pack</h3>
+            <p>Сценарии, промты, контент-план, запуск канала и AI workflow.</p>
+            <div class="progress"><i></i></div>
+            <div class="mini-grid">
+              <div>⚡ Быстрый запуск</div>
+              <div>🧠 AI система</div>
+              <div>📈 TikTok рост</div>
+              <div>🔐 Кабинет</div>
+            </div>
+            <button class="btn primary full" id="buyHero">Купить / заявка</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="timer-section reveal">
+      <div>
+        <span class="eyebrow">Запуск набора</span>
+        <h2>До конца спец-цены осталось</h2>
+      </div>
+      <div class="timer" id="timer">
+        <div><b>00</b><span>дней</span></div>
+        <div><b>00</b><span>часов</span></div>
+        <div><b>00</b><span>мин</span></div>
+        <div><b>00</b><span>сек</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head reveal">
+        <span class="eyebrow">Магазин</span>
+        <h2>AI продукты</h2>
+        <p>Товары берутся из Firestore. Если Firebase не подключен — сайт показывает demo-товары.</p>
+      </div>
+      <div class="filters reveal">
+        <button class="chip active" data-filter="all">Все</button>
+        <button class="chip" data-filter="prompts">Промты</button>
+        <button class="chip" data-filter="tiktok">TikTok</button>
+        <button class="chip" data-filter="business">Бизнес</button>
+      </div>
+      <div class="products" id="productsGrid"></div>
+    </section>
+
+    <section class="section split" id="roadmap">
+      <div class="reveal">
+        <span class="eyebrow">Что внутри</span>
+        <h2>Система запуска без лишнего шума</h2>
+        <p class="muted">Мини-продукт собран под аудиторию, которая хочет быстро стартовать с ИИ, контентом и монетизацией.</p>
+      </div>
+      <div class="steps reveal delay-1">
+        <div><b>01</b><span>Регистрация и личный кабинет</span></div>
+        <div><b>02</b><span>Каталог продуктов и заявка на покупку</span></div>
+        <div><b>03</b><span>Отзывы клиентов после входа</span></div>
+        <div><b>04</b><span>Админ-панель для товаров и заявок</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="section-head reveal">
+        <span class="eyebrow">Соцдоказательство</span>
+        <h2>Отзывы</h2>
+        <p>Авторизованный пользователь может оставить отзыв, а админ видит его в панели.</p>
+      </div>
+      <div class="reviews" id="reviewsGrid"></div>
+      <form class="review-form reveal" id="reviewForm">
+        <h3>Оставить отзыв</h3>
+        <input id="reviewName" placeholder="Имя" required />
+        <textarea id="reviewText" placeholder="Твой отзыв" required></textarea>
+        <button class="btn primary" type="submit">Опубликовать отзыв</button>
+      </form>
+    </section>
+
+    <section class="section support" id="support">
+      <div class="support-card reveal">
+        <span class="eyebrow">Техподдержка</span>
+        <h2>Нужна помощь или доступ?</h2>
+        <p>Оставь заявку — она попадёт в Firestore и будет видна в админке.</p>
+        <form id="supportForm" class="support-form">
+          <input id="supportName" placeholder="Имя" required />
+          <input id="supportContact" placeholder="Telegram / телефон / email" required />
+          <textarea id="supportMessage" placeholder="Что нужно?" required></textarea>
+          <button class="btn primary" type="submit">Отправить заявку</button>
+        </form>
+      </div>
+      <div class="contact-card reveal delay-1">
+        <h3>Контакты</h3>
+        <a href="https://t.me/gostalanty" target="_blank" rel="noreferrer">Telegram канал</a>
+        <a href="tel:+7777777777">+7 777 777 777</a>
+        <p class="watermark">created by GOSRESALE</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="authModal">×</button>
+      <h2>Аккаунт GOSRESALE</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Вход</button>
+        <button class="tab" data-tab="register">Регистрация</button>
+      </div>
+      <form id="loginForm" class="auth-form">
+        <input id="loginEmail" type="email" placeholder="Email" required />
+        <input id="loginPassword" type="password" placeholder="Пароль" required />
+        <button class="btn primary full" type="submit">Войти</button>
+        <p class="hint">Админ: admin@gosresale.ai / admin123</p>
+      </form>
+      <form id="registerForm" class="auth-form hidden">
+        <input id="regName" placeholder="Имя" required />
+        <input id="regEmail" type="email" placeholder="Email" required />
+        <input id="regPassword" type="password" placeholder="Пароль минимум 6 символов" required />
+        <button class="btn primary full" type="submit">Создать аккаунт</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="orderModal">
+    <div class="modal-card">
+      <button class="modal-close" data-close="orderModal">×</button>
+      <h2>Заявка на покупку</h2>
+      <p id="orderProductName" class="muted"></p>
+      <form id="orderForm" class="auth-form">
+        <input id="orderName" placeholder="Имя" required />
+        <input id="orderContact" placeholder="Telegram / телефон / email" required />
+        <select id="orderPayment">
+          <option value="USDT">USDT</option>
+          <option value="Card">Карта</option>
+          <option value="Manual">Связаться вручную</option>
+        </select>
+        <button class="btn primary full" type="submit">Отправить заявку</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module" src="firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
